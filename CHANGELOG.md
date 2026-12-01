@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/apify/workflows/compare/v2.0.1...v3.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **factory-review:** remove the reusable review workflow ([#364](https://github.com/apify/workflows/issues/364))
+
+### Features
+
+* **factory-review:** remove the reusable review workflow ([#364](https://github.com/apify/workflows/issues/364)) ([49f91d0](https://github.com/apify/workflows/commit/49f91d0431eef8c4547dd27648ba2bee4f285127))
+
 ## [2.0.1](https://github.com/apify/workflows/compare/v2.0.0...v2.0.1) (2026-11-24)
 
 
