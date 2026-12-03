@@ -1,0 +1,32 @@
+name: Check actions.lock
+
+# Fails when .github/workflows/actions.lock is out of sync with the caller's workflows.
+# Callers need `permissions: contents: read`; fix a failure by running `gh actions-lock` and committing the result.
+
+on:
+  workflow_call:
+    inputs:
+      args:
+        description: Arguments for gh-actions-lock. Use --verify-local for an offline coverage check that needs no token.
+        required: false
+        type: string
+        default: --verify
+
+jobs:
+  actions_lock_check:
+    name: Check actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@5fa07d19c267d19e29f4341f10fdf7f516375038 # verify/v0.5.1
+        with:
+          args: ${{ inputs.args }}

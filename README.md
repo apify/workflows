@@ -46,3 +46,21 @@ jobs:
       slackChannelId: <SLACK_CHANNEL_ID>
       actorOverride: ${{ needs.get_values.outputs.commit_author }}
 ```
+
+Fail a pull request when `.github/workflows/actions.lock` is out of sync with the workflows. Fix a failure by running `gh actions-lock` and committing the result.
+
+```yml
+name: Check actions.lock
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/**
+      - .github/actions/**
+
+jobs:
+  actions_lock_check:
+    permissions:
+      contents: read
+    uses: apify/workflows/.github/workflows/actions_lock_check.yaml@main
+```
